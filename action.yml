@@ -1,0 +1,7 @@
+name: "conformance vectors (G1-G12)"
+description: "Run the two-sided conformance vector set against the review gates"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python "${{ github.action_path }}/run_vectors.py"

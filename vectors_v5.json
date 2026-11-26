@@ -1,0 +1,1344 @@
+{
+ "schema": "conformance-vectors/v1",
+ "checker": "standards_check_v5.py",
+ "note": "positive 全过；negative 每门各一条必须红。v5 口径：新件须给外人托管的 recomputation_source，且各门须写明 scope。",
+ "vectors": [
+  {
+   "id": "V-P00",
+   "kind": "positive",
+   "gate": null,
+   "purpose": "十二门应当全过：证明判据是可满足的，不是只能判红",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-P00\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": []
+  },
+  {
+   "id": "V-N01",
+   "kind": "negative",
+   "gate": "G1",
+   "purpose": "S10 判未通过（评审人非独立）",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "FAIL"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N01\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G1"
+   ]
+  },
+  {
+   "id": "V-N02",
+   "kind": "negative",
+   "gate": "G2",
+   "purpose": "无 owner 授权原话",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N02\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G2"
+   ]
+  },
+  {
+   "id": "V-N03",
+   "kind": "negative",
+   "gate": "G3",
+   "purpose": "调研只夸不认：所有'不如'词都被抹掉",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们较好它：领先 1 分\n- 竞品2 https://example.org/c2 我们较好它：领先 2 分\n- 竞品3 https://example.org/c3 我们较好它：领先 3 分\n- 竞品4 https://example.org/c4 我们较好它：领先 4 分\n- 竞品5 https://example.org/c5 我们较好它：领先 5 分\n- 竞品6 https://example.org/c6 我们较好它：领先 6 分\n- 竞品7 https://example.org/c7 我们较好它：领先 7 分\n- 竞品8 https://example.org/c8 我们较好它：领先 8 分\n- 竞品9 https://example.org/c9 我们较好它：领先 9 分\n- 竞品10 https://example.org/c10 我们较好它：领先 10 分\n最好的也就 3/10；我们较好他们的地方至少六条：较好、领先、亮点都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N03\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G3"
+   ]
+  },
+  {
+   "id": "V-N04",
+   "kind": "negative",
+   "gate": "G4",
+   "purpose": "红队零命中",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 0, \"fixed\": 0}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N04\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G4"
+   ]
+  },
+  {
+   "id": "V-N05",
+   "kind": "negative",
+   "gate": "G5",
+   "purpose": "外人证据的复跑留痕托管在 owner 自家仓（自证，不算外人）",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"runner_note\": \"cloned from zhaoxinghua09-cell/repo and ran it\", \"recomputation_source\": \"https://github.com/LGD-Eval/receipts/blob/main/n05.json\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G5"
+   ]
+  },
+  {
+   "id": "V-N06",
+   "kind": "negative",
+   "gate": "G6",
+   "purpose": "外部 AI 与主模型同供应商",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorA/model-3",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N06\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G6"
+   ]
+  },
+  {
+   "id": "V-N07",
+   "kind": "negative",
+   "gate": "G7",
+   "purpose": "有一条引用内容未命中",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": false}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N07\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G7"
+   ]
+  },
+  {
+   "id": "V-N08",
+   "kind": "negative",
+   "gate": "G8",
+   "purpose": "看板只有 2 张图",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源 生成时间 <svg role=img aria-label=图1></svg><svg role=img aria-label=图2></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N08\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G8"
+   ]
+  },
+  {
+   "id": "V-N09",
+   "kind": "negative",
+   "gate": "G9",
+   "purpose": "外部可及非匿名",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N09\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": false, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G9"
+   ]
+  },
+  {
+   "id": "V-N10",
+   "kind": "negative",
+   "gate": "G10",
+   "purpose": "分母 3 ≠ universe 5 且 S7 分母不足",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 3,
+      "checked": 3,
+      "evidence": "s7.json",
+      "scope": "核了 3 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N10\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G10"
+   ]
+  },
+  {
+   "id": "V-N11",
+   "kind": "negative",
+   "gate": "G11",
+   "purpose": "签字绑错产物 sha",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N11\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [\"pip install ./ && python run_all.py\"], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"0000000000000000\"}}"
+   },
+   "must_fail": [
+    "G11"
+   ]
+  },
+  {
+   "id": "V-N12",
+   "kind": "negative",
+   "gate": "G12",
+   "purpose": "无 commands，无法复跑",
+   "row": {
+    "id": "OUT-VEC-20261127-01",
+    "status": "sent",
+    "type": "repo",
+    "authorization": "owner 授权本次投稿（原文）",
+    "l3_authorization": "",
+    "S1_model": "vendorA/model-1",
+    "S6_model": "vendorB/model-2",
+    "viz": "board.html",
+    "universe": 5,
+    "gates": {
+     "S1": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S2": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S3": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s3.md"
+     },
+     "S4": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s4.json"
+     },
+     "S5": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s5.json",
+      "scope": "跑了 5 条用例（每条一个 item）"
+     },
+     "S6": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s6.json",
+      "scope": "跑了 5 家外部 AI（每家一次）"
+     },
+     "S7": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s7.json",
+      "scope": "核了 5 条引用（一条一 URL）"
+     },
+     "S8": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": ""
+     },
+     "S9": {
+      "verdict": "PASS",
+      "denominator": 5,
+      "checked": 5,
+      "evidence": "s9.json",
+      "scope": "探了 5 步可及（一步一请求）"
+     },
+     "S10": {
+      "verdict": "PASS"
+     },
+     "S11": {
+      "verdict": "PASS"
+     }
+    },
+    "universe_domains": {
+     "S5": 5,
+     "S6": 5,
+     "S9": 5
+    }
+   },
+   "files": {
+    "s3.md": "# 竞品调研 2026-11-26\n- 竞品1 https://example.org/c1 我们不如它：落后 1 分\n- 竞品2 https://example.org/c2 我们不如它：落后 2 分\n- 竞品3 https://example.org/c3 我们不如它：落后 3 分\n- 竞品4 https://example.org/c4 我们不如它：落后 4 分\n- 竞品5 https://example.org/c5 我们不如它：落后 5 分\n- 竞品6 https://example.org/c6 我们不如它：落后 6 分\n- 竞品7 https://example.org/c7 我们不如它：落后 7 分\n- 竞品8 https://example.org/c8 我们不如它：落后 8 分\n- 竞品9 https://example.org/c9 我们不如它：落后 9 分\n- 竞品10 https://example.org/c10 我们不如它：落后 10 分\n最好的也就 3/10；我们不如他们的地方至少六条：不如、落后、缺口都写在这里。最好。\n",
+    "s7_doc.md": "引用见 https://example.org/p1 、https://example.org/p2 、https://example.org/p3 、https://example.org/p4 、https://example.org/p5\n",
+    "board.html": "<html><head><title>看板</title></head><body>数据来源: 结果.json 生成时间: 2026-11-26<svg role=\"img\" aria-label=\"图1\"></svg><svg role=\"img\" aria-label=\"图2\"></svg><svg role=\"img\" aria-label=\"图3\"></svg></body></html>",
+    "s4.json": "{\"cases\": 6, \"hits\": 2, \"fixed\": 2}",
+    "s5.json": "{\"items\": [{\"who\": \"outsider-1\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-2\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-3\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-4\", \"verdict\": \"PASS\"}, {\"who\": \"outsider-5\", \"verdict\": \"PASS\"}]}",
+    "s6.json": "{\"model\": \"vendorB/model-2\", \"items\": [{\"case\": 1, \"verdict\": \"PASS\"}, {\"case\": 2, \"verdict\": \"PASS\"}, {\"case\": 3, \"verdict\": \"PASS\"}, {\"case\": 4, \"verdict\": \"PASS\"}, {\"case\": 5, \"verdict\": \"PASS\"}], \"failed\": 1, \"finding\": \"FAIL：第 3 条断言不可验\"}",
+    "s7.json": "{\"checked_at\": \"2026-11-26T10:00:00\", \"doc\": \"s7_doc.md\", \"rows\": [{\"url\": \"https://example.org/p1\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p2\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p3\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p4\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}, {\"url\": \"https://example.org/p5\", \"status\": 200, \"verdict\": \"PASS\", \"checked_at\": \"2026-11-26T10:00:00\", \"content_matched\": true}]}",
+    "s9.json": "{\"relationship\": \"none\", \"relationship_source\": \"https://example.org/relationship/x\", \"rows\": [{\"step\": 1, \"rc\": 0}, {\"step\": 2, \"rc\": 0}, {\"step\": 3, \"rc\": 0}, {\"step\": 4, \"rc\": 0}, {\"step\": 5, \"rc\": 0}], \"recomputation_source\": \"https://example.org/recompute/V-N12\"}",
+    "external_OUT-VEC-20261127-01.json": "{\"anonymous\": true, \"steps\": 3, \"steps_rc0\": 3, \"commit\": \"abc123def\", \"runner\": \"outsider\", \"runner_collaborator\": false, \"clone_source\": \"https://github.com/LGD-Eval/evaluation-protocol\", \"commands\": [], \"checked_at\": \"2026-11-26T10:00:00\"}",
+    "expert/OUT-VEC-20261127-01.json": "{\"reviewer\": \"外部专家 A\", \"independent\": true, \"sequence\": [\"调研\", \"红队\", \"外人实跑\", \"外部AI\", \"可视化\", \"引用直达\"], \"signed_at\": \"2026-11-26T12:00:00\", \"artifacts\": {\"s3.md\": \"dcaf33212805c442\"}}"
+   },
+   "must_fail": [
+    "G12"
+   ]
+  }
+ ]
+}

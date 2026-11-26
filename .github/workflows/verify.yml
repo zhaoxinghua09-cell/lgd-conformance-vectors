@@ -1,0 +1,21 @@
+name: conformance vectors
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  vectors:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: run vectors
+        run: python run_vectors.py
+      - name: show json contract digest
+        if: always()
+        shell: bash
+        run: sha256sum vectors_v5.json || shasum -a 256 vectors_v5.json
