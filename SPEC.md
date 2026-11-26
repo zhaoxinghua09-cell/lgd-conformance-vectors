@@ -22,6 +22,18 @@ A **record** is a JSON object. `record.universe` is an integer > 0 or absent.
 **Denominator rule (used by every gate that cites one).** A slot *has a denominator*
 iff `denominator` is an integer, `> 0`, and `checked == denominator`.
 
+**New-item rule (normative, added 2026-11-27).** A record may carry
+`created_at` (ISO-8601 string, any precision). A record is a **new item** iff
+either `record.id` or `record.created_at` yields a `YYYYMMDD` date that is
+`>= 2026-11-27` — the **later** of the two wins, not the earlier.
+
+Rationale: before this rule, only the date embedded in `record.id` counted. An
+item created on 2026-11-27 but named `OUT-20261126-01` therefore fell back to
+the legacy rules (full-text owner scan, no `recomputation_source`), and nothing
+turned red. Naming was an undocumented bypass. A verifier MUST read
+`created_at` for this decision and MUST NOT let a back-dated id downgrade a
+record.
+
 ## 1. Gate definitions
 
 **G1 — expert, independent, final review.**

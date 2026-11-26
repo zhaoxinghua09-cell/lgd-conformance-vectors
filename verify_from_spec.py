@@ -22,6 +22,24 @@ VEC = H / "vectors_v5.json"
 OWNER = ("zhaoxinghua09-cell", "LGD-Eval", "stevenzhao07")
 REL_OK = ("none", "unrelated", "no-relation")
 REL_FROM = datetime.date(2026, 11, 27)
+
+def _as_date(blob):
+    digs = "".join(ch for ch in str(blob) if ch.isdigit())
+    if len(digs) < 8:
+        return None
+    try:
+        return datetime.date(int(digs[0:4]), int(digs[4:6]), int(digs[6:8]))
+    except Exception:
+        return None
+
+
+def is_new_item(rec):
+    """SPEC 第 7 款：新件 = 件名日期或记录日期 >= 2026-11-27（取较晚者，防改名规避）。"""
+    for field in ("id", "created_at", "created", "date"):
+        d = _as_date(rec.get(field, ""))
+        if d is not None and d >= REL_FROM:
+            return True
+    return False
 DISAD = ("不如", "落后", "0 分", "缺口", "实况", "不遮掩")
 FIND = ("FAIL", "failed", "FAILED", "overstatement", "不可验", "部分", "partly",
         "不成立", "不正确", "缺口", "失败")
@@ -118,13 +136,7 @@ def judge(rec, base):
     no_owner = not _hit(t9)          # legacy 模式：全文扫
     g5 = bool(verdict(rec, "S5") == "PASS" and den(rec, "S5")
               and verdict(rec, "S9") == "PASS" and den(rec, "S9") and t9 and no_owner)
-    m = re.search(r"(20\d\d)(\d\d)(\d\d)", str(rec.get("id", "")))
-    is_new = False
-    if m:
-        try:
-            is_new = datetime.date(*(int(x) for x in m.groups())) >= REL_FROM
-        except Exception:
-            is_new = False
+    is_new = is_new_item(rec)
     if g5 and is_new:
         d9 = None
         if (slot(rec, "S9").get("evidence") or "").lower().endswith(".json"):
@@ -228,13 +240,7 @@ def judge(rec, base):
                 ok10 = ok10 and len(j7[key]) == d7
                 break
     ud = rec.get("universe_domains")
-    mm = re.search(r"(20\d\d)(\d\d)(\d\d)", str(rec.get("id", "")))
-    id_new = False
-    if mm:
-        try:
-            id_new = datetime.date(*(int(x) for x in mm.groups())) >= REL_FROM
-        except Exception:
-            id_new = False
+    id_new = is_new_item(rec)
     if id_new and not (isinstance(ud, dict) and ud):
         ok10 = False
     if isinstance(ud, dict) and ud:

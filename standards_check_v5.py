@@ -48,6 +48,30 @@ OWNER_ACCOUNTS = ("zhaoxinghua09-cell", "LGD-Eval", "stevenzhao07")
 
 # v4.1 起：新件的"外人实跑"证据须自带可核的关系来源；旧件不追溯。
 REL_RULE_FROM = datetime.date(2026, 11, 27)
+
+def _as_date(blob):
+    """从任意字符串里取第一个 8 位日期（YYYYMMDD），支持 20261127 与 2026-11-27 两种写法。"""
+    digs = "".join(ch for ch in str(blob) if ch.isdigit())
+    if len(digs) < 8:
+        return None
+    try:
+        return datetime.date(int(digs[0:4]), int(digs[4:6]), int(digs[6:8]))
+    except Exception:
+        return None
+
+
+def is_new_item(row):
+    """新件判定：件名日期 与 记录日期，任一 >= REL_RULE_FROM 即为新件。
+
+    2026-11-27 补的洞：此前只看 id 里的日期，于是"今天建件却起个昨天的名字"
+    就整件落回旧口径（G5 全文扫不追溯、REQ-9 不要外人收据），而且没有任何红灯。
+    现在 id 与 created_at 取较晚者——改名字绕不过去了。
+    """
+    for field in ("id", "created_at", "created", "date"):
+        d = _as_date(row.get(field, ""))
+        if d is not None and d >= REL_RULE_FROM:
+            return True
+    return False
 REL_OK = ("none", "unrelated", "no-relation")
 
 def _g(row, key):
@@ -218,14 +242,7 @@ def judge(row, base: pathlib.Path):
 
     # 新件判定提前，供 G5 决定用哪套扫描
     rel_why = "不追溯(旧件)"
-    mrel = re.search(r"(20\d\d)(\d\d)(\d\d)", str(row.get("id", "")))
-    new_item = False
-    if mrel:
-        try:
-            new_item = datetime.date(int(mrel.group(1)), int(mrel.group(2)),
-                                     int(mrel.group(3))) >= REL_RULE_FROM
-        except Exception:
-            new_item = False
+    new_item = is_new_item(row)
 
     # 2026-11-26 修正（只对新件生效）：合规外人收据必然写下
     # "git clone https://github.com/<owner>/..."。全文扫会把"照实记录"判成自证，
@@ -431,14 +448,7 @@ def judge(row, base: pathlib.Path):
     ud_why = ""
     # 2026-11-26 追加二：只"允许声明"等于没要求——所有件都可以不写而照样过。
     # 对新件（id 日期 >= REL_RULE_FROM）改为必填：不声明分域全量，就不知道"全量"指的是多少。
-    m_id = re.search(r"(20\d\d)(\d\d)(\d\d)", str(row.get("id", "")))
-    id_new = False
-    if m_id:
-        try:
-            id_new = datetime.date(int(m_id.group(1)), int(m_id.group(2)),
-                                   int(m_id.group(3))) >= REL_RULE_FROM
-        except Exception:
-            id_new = False
+    id_new = is_new_item(row)
     if id_new and not (isinstance(ud, dict) and ud):
         ud_ok = False
         ud_why = " 新件未声明 universe_domains（全量指多少没说）"

@@ -18,14 +18,14 @@ suite — it is a wish.
 python run_vectors.py            # uses vectors_v5.json next to this file
 ```
 
-Expected output — 13 vectors, 0 unexpected:
+Expected output — 14 vectors, 0 unexpected:
 
 ```
 向量       门      期望        结果
 V-P00    全部     全过        符合
 V-N01    G1     判红        符合
 ...
-13 条向量，不符 0 条
+14 条向量，不符 0 条
 ```
 
 Exit code 0 when every vector behaves as declared, 1 otherwise.
@@ -34,7 +34,7 @@ Exit code 0 when every vector behaves as declared, 1 otherwise.
 
 | File | Role |
 |---|---|
-| `vectors_v5.json` | The contract. 13 vectors, each carrying its own fixture files inline. |
+| `vectors_v5.json` | The contract. 14 vectors, each carrying its own fixture files inline. |
 | `run_vectors.py` | Runner: materialises a vector into a temp dir, runs the checker, compares declared expectation with actual verdicts. |
 | `standards_check_v5.py` | The reference checker these vectors were written against. |
 
@@ -127,7 +127,7 @@ disagreement is a bug in the spec, and we would rather learn that from you.
 3. **G5 负向量换了攻击点。** v4 里它靠"证据文本里出现作者账号"判红；v5 里攻击点改为
    "把复跑留痕托管在作者自家仓"——前者会把诚实收据一起判红，后者才真的是自证。
 
-`python run_vectors.py` 期望：13 条向量，不符 0 条。
+`python run_vectors.py` 期望：14 条向量，不符 0 条。
 
 ## License
 
@@ -139,3 +139,19 @@ checker into your own pipeline; attribution is welcome but not required.
 The badge above is the GitHub Actions status of `verify.yml` in this repository,
 i.e. it is recomputed by GitHub on every push, on three operating systems and
 two Python versions. It is not a hand-maintained number.
+
+### V-N13 — the back-dated name (added 2026-11-27)
+
+`V-N13` is a record whose id says `2026-11-26` while `created_at` says
+`2026-11-27`, with no `recomputation_source` and no `universe_domains`.
+
+- Under the old rule (id date only) it was judged as a **legacy** item: `G5`
+  green, `G10` green — a new item could escape the new requirements simply by
+  being named yesterday.
+- Under the current rule (`id` **or** `created_at`, later wins) it MUST fail
+  `G5`.
+
+Measured: the pre-fix checker scores 13/14 on this set (`V-N13` fails to be
+caught); the current checker scores 14/14. That difference is the whole point
+of keeping the vector.
+
