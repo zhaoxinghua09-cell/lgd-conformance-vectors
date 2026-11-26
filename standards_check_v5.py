@@ -241,6 +241,11 @@ def judge(row, base: pathlib.Path):
     s9_owner = s9_owner_full
     s9_host_owner = False
     s9_scope = "全文(旧件前向不放松)"
+    if new_item and not (s9p and s9p.is_file()):
+        # 2026-11-27 修正：新件但连 S9 证据都没有时，旧口径会把理由写成"不追溯(旧件)"，
+        # 人会以为新规矩对自己不生效。这里如实说：新件缺收据，不是不追溯。
+        s9_scope = "新件·无S9证据"
+        rel_why = "新件缺 S9 收据（≥%s 起须 relationship=none + 外人托管的 recomputation_source）" % REL_RULE_FROM
     d9 = None
     if new_item and s9p and s9p.is_file() and s9ev.lower().endswith(".json"):
         try:
