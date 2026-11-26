@@ -27,6 +27,19 @@ v3 相对 v2 收紧的六处（本条沿用，v4 不改）：
 """
 import argparse, datetime, json, pathlib, re, sys
 
+def _force_utf8():
+    """Windows 控制台默认 cp1252/cp936，打印中文会 UnicodeEncodeError。
+
+    判器要能在陌生人的 Windows 上直接跑 --selftest / 判台账，
+    所以自己把输出流换成 UTF-8，不指望调用方记得设 PYTHONIOENCODING。
+    """
+    for st in (sys.stdout, sys.stderr):
+        try:
+            st.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
 VENDOR_EXCLUDE = ("same",)
 
 # owner 自己的三个 GitHub 身份。出现其中任何一个，说明这份"外人实跑"证据
@@ -777,6 +790,7 @@ def selftest():
     return 0 if bad == 0 else 4
 
 def main():
+    _force_utf8()
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger")
     ap.add_argument("--dir", default=None)

@@ -297,7 +297,20 @@ def line_ending_report(base, rec):
     return "NO_ARTIFACT"
 
 
+def force_utf8():
+    """Windows 控制台默认 cp1252/cp936，打印中文会 UnicodeEncodeError。
+
+    本脚本要在陌生人的 Windows 上直接跑得动，所以自己把输出流换成 UTF-8。
+    """
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
 def main():
+    force_utf8()
     doc = json.loads(VEC.read_text(encoding="utf-8"))
     names = ["G%d" % i for i in range(1, 13)]
     bad, rows = [], []

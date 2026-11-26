@@ -59,6 +59,25 @@ implementation can consume the same file and be compared against it.
 | G11 | Is the sign-off bound to the artefacts by hash? |
 | G12 | Can a stranger reproduce it from the recorded commands? |
 
+## Portability (this was a real bug, found by the badge)
+
+The first public run of `verify.yml` was green on `ubuntu-latest` and
+`macos-latest` and **red on both `windows-latest` jobs**:
+
+```
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-1
+```
+
+The runner and the checker print Chinese gate labels; a stock Windows console
+uses `cp1252`/`cp936`, which cannot encode them. Publishing it without noticing
+would have meant "works on my machine" dressed as a conformance suite.
+
+Fixed by forcing UTF-8 on the output streams in `run_vectors.py`,
+`standards_check_v5.py` and `verify_from_spec.py`, and by passing
+`PYTHONIOENCODING=utf-8` / `PYTHONUTF8=1` to the checker subprocess.
+No `PYTHONIOENCODING` needs to be set by you — running `python run_vectors.py`
+on a bare Windows box is enough.
+
 ## Known trap: line endings change the hash
 
 `G11` compares the SHA-256 of an artefact file against the value in the
